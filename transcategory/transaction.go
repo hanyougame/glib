@@ -173,6 +173,7 @@ func (t TransactionCategory) SubCategory() []TransactionSubCategory {
 			TransactionSubCategoryManualAddRewardAmount, TransactionSubCategoryManualAddOrder,
 			TransactionSubCategoryManualSubtractAmount, TransactionSubCategoryDeductAll,
 			TransactionSubCategoryBloggerSalary, TransactionSubCategoryAgentSalary,
+			TransactionSubCategoryTelesalesSalary,
 		}
 	case TransactionCategoryActivity:
 		return []TransactionSubCategory{
@@ -302,6 +303,7 @@ const (
 	TransactionSubCategoryDeductExcessProfit                                                             // Excess Profit Deduction
 	TransactionSubCategoryBloggerSalary                                                                  // Blogger Salary
 	TransactionSubCategoryAgentSalary                                                                    // Agent Salary
+	TransactionSubCategoryTelesalesSalary                                                                // Telesales Salary
 )
 
 // Activity Subcategories
@@ -610,6 +612,8 @@ func (t TransactionSubCategory) String() string {
 		return "Blogger Salary" // 博主工资
 	case TransactionSubCategoryAgentSalary:
 		return "Agent Salary" // 代理工资
+	case TransactionSubCategoryTelesalesSalary:
+		return "Telesales Salary" // 电销工资
 	case TransactionSubCategoryReturnUserActivity:
 		return "Returning User Event" // 召回活动
 	case TransactionSubCategoryActivityCard:
@@ -722,6 +726,7 @@ var TransactionSubCategoryMap = map[TransactionSubCategory]string{
 	TransactionSubCategoryLoginActivity:              "登录活动", // 登录活动
 	TransactionSubCategoryBloggerSalary:              "博主工资",
 	TransactionSubCategoryAgentSalary:                "代理工资",
+	TransactionSubCategoryTelesalesSalary:            "电销工资",
 	TransactionSubCategoryReturnUserActivity:         "用户召回活动",
 	TransactionSubCategoryActivityCard:               "周月卡奖励",
 	TransactionSubCategoryBulletinReward:             "公告奖励",
