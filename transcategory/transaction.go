@@ -188,6 +188,7 @@ func (t TransactionCategory) SubCategory() []TransactionSubCategory {
 			TransactionSubCategorySpinActivity, TransactionSubCategoryLoginActivity, TransactionSubCategoryReturnUserActivity, TransactionSubCategoryActivityCard, TransactionSubCategoryBulletinReward, TransactionSubCategoryRegisterActivity,
 			TransactionSubCategoryMultiRechargeActivity, TransactionSubCategoryRechargeWheelActivity, TransactionSubCategoryDownloadActivity, TransactionSubCategoryNewUserGrowthActivity,
 			TransactionSubCategoryPiggyBankActivity, TransactionSubCategoryReferralActivity, TransactionSubCategoryOldUserReturnActivity, TransactionSubCategoryRechargeRetentionActivity,
+			TransactionSubCategoryJackpotActivity,
 		}
 	case TransactionCategoryGoldReturn:
 		return []TransactionSubCategory{
@@ -341,6 +342,7 @@ const (
 	TransactionSubCategoryReferralActivity                                                              // 人拉人活动
 	TransactionSubCategoryOldUserReturnActivity                                                         // 老用户回归活动
 	TransactionSubCategoryRechargeRetentionActivity                                                     // 充值留存活动
+	TransactionSubCategoryJackpotActivity                                                               // Jackpot奖池活动
 )
 
 // Gold Return Subcategories
@@ -638,6 +640,8 @@ func (t TransactionSubCategory) String() string {
 		return "Old User Return"
 	case TransactionSubCategoryRechargeRetentionActivity:
 		return "Recharge Retention"
+	case TransactionSubCategoryJackpotActivity:
+		return "Jackpot Activity"
 	default:
 		return ""
 	}
@@ -739,6 +743,7 @@ var TransactionSubCategoryMap = map[TransactionSubCategory]string{
 	TransactionSubCategoryReferralActivity:           "人拉人活动",
 	TransactionSubCategoryOldUserReturnActivity:      "老用户回归活动",
 	TransactionSubCategoryRechargeRetentionActivity:  "充值留存活动",
+	TransactionSubCategoryJackpotActivity:            "Jackpot活动",
 }
 
 func (t TransactionSubCategory) StringByLanguage(language string) string {
